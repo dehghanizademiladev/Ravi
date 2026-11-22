@@ -11,6 +11,7 @@ import Contact from "../pages/Contact";
 import AuthLayout from "../layouts/AuthLayout";
 import * as AuthService from "../services/auth.service" 
 import CMSlayoout from "../layouts/CMSlayoout";
+import NotFound from "../pages/NotFound";
 export const router=createBrowserRouter([
     {
         path:"/",
@@ -51,6 +52,10 @@ export const router=createBrowserRouter([
                 children:[
                     {index:true,element:<Login/>}
                 ]
+            },{
+
+                path:"*",
+                element:<NotFound/>
             }
         ]
     },
