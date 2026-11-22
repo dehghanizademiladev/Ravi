@@ -9,7 +9,7 @@ function Index({ href, lable, icon, color }) {
       >
         {({ isActive }) => (
           <>
-            {isActive && <div className={`bg-${color} opacity-17  px-15 py-3  rounded-2xl z-10 size-full duration-150 absolute right-0 top-0`}></div>}
+            {isActive && <div className={`${color} opacity-17  px-15 py-3  rounded-2xl z-10 size-full duration-150 absolute right-0 top-0`}></div>}
             <span>{icon}</span>
             {lable}
           </>

@@ -27,8 +27,21 @@ const refreshUser=async ()=>{
      initAuth();
 }
 
+const logout=async()=>{
+    try{
+        setLoading(true);
+        const response = await AuthService.logout();
+        setUser(null);
+    } catch (err) {
+        console.error("Error occurred while logging out:", err);
+    } finally {
+        setLoading(false);
+        setUser(null);
+    }
+}
+
 const value={
-    user,loading,refreshUser
+    user,loading,refreshUser,logout
 }
 return <AuthContext.Provider value={value}>
     {children}

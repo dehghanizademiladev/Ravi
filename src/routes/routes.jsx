@@ -63,16 +63,16 @@ export const router=createBrowserRouter([
                 path:"moderator",
                 loader:async()=>{
                     try{
-                        const {response}=await AuthService.getMe()
-                        
-                        if (response.user.roles.includes("ADMIN")){
+                        const {data}=await AuthService.getMe()
+
+                        if (!data.data.user.roles.includes('USER')){
                             return redirect("/forbidden")
                         }
 
-                        return response.user
+                        return data
                     }
                     catch(err){
-                        return redirect("Auth")
+                        return redirect("/auth")
                     }
                 },
                 children:[

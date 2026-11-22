@@ -16,3 +16,8 @@ export const getMe=async()=>{
     const data=await axios.get("https://shopino.pachim.run/v1/auth/me",{withCredentials:true});
     return data
 }
+
+export const logout=async()=>{
+    const {data}=await axios.post("https://shopino.pachim.run/v1/auth/logout",{}, {withCredentials:true});
+    return data
+}
