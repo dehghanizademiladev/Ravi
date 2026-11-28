@@ -12,6 +12,7 @@ import AuthLayout from "../layouts/AuthLayout";
 import * as AuthService from "../services/auth.service" 
 import CMSlayoout from "../layouts/CMSlayoout";
 import NotFound from "../pages/NotFound";
+import Books from "../pages/Dashboard/moderator/books/page";
 export const router=createBrowserRouter([
     {
         path:"/",
@@ -66,25 +67,25 @@ export const router=createBrowserRouter([
         children:[
             {
                 path:"moderator",
-                loader:async()=>{
-                    try{
-                        const {data}=await AuthService.getMe()
+                // loader:async()=>{
+                //     try{
+                //         const {data}=await AuthService.getMe()
 
-                        if (!data.data.user.roles.includes('USER')){
-                            return redirect("/forbidden")
-                        }
+                //         if (!data.data.user.roles.includes('USER')){
+                //             return redirect("/forbidden")
+                //         }
 
-                        return data
-                    }
-                    catch(err){
-                        return redirect("/auth")
-                    }
-                },
+                //         return data
+                //     }
+                //     catch(err){
+                //         return redirect("/auth")
+                //     }
+                // },
                 children:[
                     {index:true,loader:()=> redirect("home")},
                     {path:"home",element:<div>HOME PAGE</div>},
                     {path:"orders"},
-                    {path:"books"},
+                    {path:"books",element:<Books/>},
                     {path:"offs"}
                 ]
             }

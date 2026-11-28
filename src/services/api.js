@@ -3,7 +3,7 @@ import { toast } from "sonner";
 const api = axios.create({
     baseURL:"https://shopino.pachim.run/v1",
     withCredentials:true,
-    timeout:500
+    timeout:5000
 })
 
 api.interceptors.response.use(response=>response,
